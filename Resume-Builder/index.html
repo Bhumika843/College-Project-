@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Resume Builder</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Boxicons for Icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" id="template-css" href="css/template-professional.css">
+
+    <!-- html2pdf for exporting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+    
+    <!-- Top Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class='bx bx-briefcase-alt-2'></i>
+            <span>ResumeCraft Pro</span>
+        </div>
+        <div class="nav-actions">
+            <!-- Template Switcher Dropdown (Will be populated by JS) -->
+            <div class="template-selector">
+                <label for="theme-select"><i class='bx bx-palette'></i></label>
+                <select id="theme-select">
+                    <option value="professional">Professional</option>
+                    <option value="creative">Creative</option>
+                    <option value="minimalist">Minimalist</option>
+                </select>
+            </div>
+            <button id="download-btn" class="btn btn-primary">
+                <i class='bx bxs-download'></i> Download PDF
+            </button>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <!-- LEFT: Editor Panel -->
+        <main class="editor-panel">
+            
+            <div class="accordion">
+                <!-- Personal Info Section -->
+                <div class="accordion-item active">
+                    <button class="accordion-header">
+                        <i class='bx bx-user'></i> Personal Details
+                        <i class='bx bx-chevron-down chevron'></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="form-group row">
+                            <div class="col">
+                                <label>First Name</label>
+                                <input type="text" id="firstName" placeholder="John" data-preview="preview-firstname">
+                            </div>
+                            <div class="col">
+                                <label>Last Name</label>
+                                <input type="text" id="lastName" placeholder="Doe" data-preview="preview-lastname">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Professional Title</label>
+                            <input type="text" id="jobTitle" placeholder="Senior Software Engineer" data-preview="preview-title">
+                        </div>
+                        <div class="form-group row">
+                            <div class="col">
+                                <label>Email</label>
+                                <input type="email" id="email" placeholder="john@example.com" data-preview="preview-email">
+                            </div>
+                            <div class="col">
+                                <label>Phone</label>
+                                <input type="tel" id="phone" placeholder="+1 234 567 8900" data-preview="preview-phone">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col">
+                                <label>Address / Location</label>
+                                <input type="text" id="location" placeholder="New York, NY" data-preview="preview-location">
+                            </div>
+                            <div class="col">
+                                <label>LinkedIn / Portfolio URL</label>
+                                <input type="text" id="website" placeholder="linkedin.com/in/johndoe" data-preview="preview-website">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional Summary Section -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <i class='bx bx-align-left'></i> Professional Summary
+                        <i class='bx bx-chevron-down chevron'></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="form-group">
+                            <label>Summary Statement</label>
+                            <textarea id="summary" rows="4" placeholder="Dedicated and results-driven professional with 5+ years of experience in..." data-preview="preview-summary"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Section -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <i class='bx bx-briefcase'></i> Work Experience
+                        <i class='bx bx-chevron-down chevron'></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div id="experience-container" class="dynamic-list">
+                            <!-- Experience Items Will Be Injected Here via JS -->
+                        </div>
+                        <button id="add-experience" class="btn btn-outline btn-full">
+                            <i class='bx bx-plus'></i> Add Employment
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Education Section -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <i class='bx bxs-graduation'></i> Education
+                        <i class='bx bx-chevron-down chevron'></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div id="education-container" class="dynamic-list">
+                            <!-- Education Items Will Be Injected Here via JS -->
+                        </div>
+                        <button id="add-education" class="btn btn-outline btn-full">
+                            <i class='bx bx-plus'></i> Add Education
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Skills Section -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <i class='bx bx-code-alt'></i> Skills
+                        <i class='bx bx-chevron-down chevron'></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="form-group">
+                            <label>Add Skills (Comma separated)</label>
+                            <input type="text" id="skills-input" placeholder="JavaScript, React, Node.js, Project Management">
+                            <small class="hint">Press Enter or comma to add</small>
+                        </div>
+                        <div id="skills-tags-container" class="tags-container">
+                            <!-- Skill tags will be injected here -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- RIGHT: Live Preview Panel -->
+        <aside class="preview-panel">
+            <div class="preview-wrapper">
+                <!-- The actual resume that gets converted to PDF -->
+                <div id="resume-document" class="resume-document professional-theme">
+                    
+                    <!-- Header Segment -->
+                    <header class="resume-header">
+                        <div class="header-content">
+                            <h1 class="r-name"><span id="preview-firstname">John</span> <span id="preview-lastname">Doe</span></h1>
+                            <h2 id="preview-title" class="r-title">Senior Software Engineer</h2>
+                            
+                            <div class="r-contact-info">
+                                <span class="r-contact-item"><i class='bx bxs-envelope'></i> <span id="preview-email">john@example.com</span></span>
+                                <span class="r-contact-item"><i class='bx bxs-phone'></i> <span id="preview-phone">+1 234 567 8900</span></span>
+                                <span class="r-contact-item"><i class='bx bxs-map'></i> <span id="preview-location">New York, NY</span></span>
+                                <span class="r-contact-item"><i class='bx bx-link-alt'></i> <span id="preview-website">linkedin.com/in/johndoe</span></span>
+                            </div>
+                        </div>
+                    </header>
+
+                    <!-- Main Content Grid -->
+                    <div class="resume-body">
+                        
+                        <!-- Left Column (or main column depending on theme) -->
+                        <div class="resume-main">
+                            <!-- Summary -->
+                            <section class="r-section" id="section-summary">
+                                <h3 class="r-section-title">Profile</h3>
+                                <p id="preview-summary" class="r-summary-text">Dedicated and results-driven professional with strong problem-solving skills and a passion for creating elegant, efficient solutions.</p>
+                            </section>
+
+                            <!-- Experience -->
+                            <section class="r-section" id="section-experience">
+                                <h3 class="r-section-title">Experience</h3>
+                                <div id="preview-experience-list" class="r-items-list">
+                                    <!-- Dynamic content goes here -->
+                                </div>
+                            </section>
+                        </div>
+
+                        <!-- Right Column (or secondary depending on theme) -->
+                        <div class="resume-sidebar">
+                            <!-- Education -->
+                            <section class="r-section" id="section-education">
+                                <h3 class="r-section-title">Education</h3>
+                                <div id="preview-education-list" class="r-items-list">
+                                    <!-- Dynamic content goes here -->
+                                </div>
+                            </section>
+
+                            <!-- Skills -->
+                            <section class="r-section" id="section-skills">
+                                <h3 class="r-section-title">Skills</h3>
+                                <ul id="preview-skills-list" class="r-skills-list">
+                                    <li>JavaScript</li><li>React</li><li>Node.js</li><li>HTML/CSS</li>
+                                </ul>
+                            </section>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/templates.js"></script>
+    <script src="js/export.js"></script>
+</body>
+</html>
