@@ -229,7 +229,7 @@ async function downloadPDF() {
         `;
 
         // POST to Java Spring Boot Backend
-        const response = await fetch('http://localhost:8080/api/pdf/generate', {
+        const response = await fetch('/api/pdf/generate', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ html: fullHtml })
